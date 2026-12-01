@@ -378,8 +378,10 @@ InstallMethod(
             acts := left;
             tc := OnPoints;
         else
-            acts := ListN( left, right,
-                { l, r } -> DirectProductElement( [ l, r ] ) );
+            acts := ListN(
+                left, right,
+                { l, r } -> DirectProductElement( [ l, r ] )
+            );
             tc := { g, pair } -> LeftQuotient( pair[ 1 ], g ) * pair[ 2 ];
         fi;
         if one then
