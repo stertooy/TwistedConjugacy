@@ -6,8 +6,8 @@
 #! <Cite Key='jian83-a' Where='Thm. 2.5'/>.
 #! If $G = H$ is finite non-abelian and $\psi = \operatorname{id}_G$, it
 #! relies on <Cite Key='ree59-a' Where='Thm. 1'/>.
-#! If $H$ is finite, $G$ is finite non-abelian and both groups have their
-#! conjugacy classes precomputed, it relies on
+#! For two maps with finite non-abelian range $G$ and $|H| \leq |G|$, it
+#! sums the fixed-point counts over the conjugacy classes of $H$ using
 #! <Cite Key='st26-a' Where='Cor. 3.2'/>.
 #! Otherwise, it simply calculates the twisted conjugacy classes and then
 #! counts them.

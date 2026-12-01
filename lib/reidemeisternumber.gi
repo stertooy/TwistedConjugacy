@@ -63,27 +63,21 @@ InstallMethod(
     [ IsGroupHomomorphism, IsGroupHomomorphism ],
     1,
     function( hom1, hom2 )
-        local H, G, ccH, ccG, sizesH, sizesG, repsH, imgs, R;
+        local H, G, c, h, x, y, R;
         H := Source( hom1 );
         G := Range( hom1 );
         if not ( IsFinite( G ) and IsFinite( H ) ) then TryNextMethod(); fi;
-        # Inefficient if G <> H and we have to calculate conjugacy classes
-        if not (
-            IsIdenticalObj( G, H ) and
-            HasConjugacyClasses( G )
-        ) then TryNextMethod(); fi;
-
-        ccH := List( ConjugacyClasses( H ) );
-        ccG := List( ConjugacyClasses( G ), AsSet );
-
-        sizesH := List( ccH, Size );
-        sizesG := List( ccG, Length );
-        repsH := List( ccH, Representative );
-
-        imgs := TWC.ImgsMatrix( [ hom1, hom2 ], ccG, repsH );
-        R := TWC.CalcFromImgs( imgs[ 1 ], imgs[ 2 ], sizesG, sizesH );
-
-        return Size( G ) / Size( H ) * R;
+        if Size( H ) > Size( G ) then TryNextMethod(); fi;
+        R := 0;
+        for c in ConjugacyClasses( H ) do
+            h := Representative( c );
+            x := ImagesRepresentative( hom1, h );
+            y := ImagesRepresentative( hom2, h );
+            if IsConjugate( G, x, y ) then
+                R := R + Size( c ) * Size( Centralizer( G, x ) );
+            fi;
+        od;
+        return R / Size( H );
     end
 );
 
@@ -119,10 +113,7 @@ InstallOtherMethod(
         ) then TryNextMethod(); fi;
         return Number(
             ConjugacyClasses( G ),
-            c -> ImagesRepresentative(
-                endo,
-                Representative( c )
-            ) in AsSSortedList( c )
+            c -> ImagesRepresentative( endo, Representative( c ) ) in c
         );
     end
 );
