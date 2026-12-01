@@ -191,10 +191,9 @@ InstallOtherMethod(
       IsMultiplicativeElementWithInverse ],
     4,
     function( hom1, hom2, g )
-        local H, tc, d, todo, conj, trail, h, i, k, gens, l;
+        local H, d, todo, conj, trail, h, i, k, gens, left, right, j, l;
         H := Source( hom1 );
         if not IsFinite( H ) then TryNextMethod(); fi;
-        tc := TwistedConjugation( hom1, hom2 );
         g := Immutable( g );
         d := NewDictionary( g, true );
         AddDictionary( d, g, 0 );
@@ -206,11 +205,14 @@ InstallOtherMethod(
         else
             gens := SmallGeneratingSet( H );
         fi;
+        left := List( gens, h -> ImagesRepresentative( hom1, h ) ^ -1 );
+        right := List( gens, h -> ImagesRepresentative( hom2, h ) );
         while not IsEmpty( todo ) do
             k := Remove( todo );
-            for h in gens do
-                l := Immutable( tc( k, h ) );
+            for j in [ 1 .. Length( gens ) ] do
+                l := Immutable( left[ j ] * k * right[ j ] );
                 if IsOne( l ) then
+                    h := gens[ j ];
                     while k <> g do
                         i := LookupDictionary( d, k );
                         k := trail[ i ];
@@ -220,7 +222,7 @@ InstallOtherMethod(
                 elif not KnowsDictionary( d, l ) then
                     Add( trail, k );
                     Add( todo, l );
-                    Add( conj, h );
+                    Add( conj, gens[ j ] );
                     AddDictionary( d, l, Length( trail ) );
                 fi;
             od;
