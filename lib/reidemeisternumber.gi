@@ -63,18 +63,19 @@ InstallMethod(
     [ IsGroupHomomorphism, IsGroupHomomorphism ],
     1,
     function( hom1, hom2 )
-        local H, G, c, h, x, y, R;
+        local H, G, R, C, h, x, y;
         H := Source( hom1 );
         G := Range( hom1 );
         if not ( IsFinite( G ) and IsFinite( H ) ) then TryNextMethod(); fi;
+        # not efficient in this case
         if Size( H ) > Size( G ) then TryNextMethod(); fi;
         R := 0;
-        for c in ConjugacyClasses( H ) do
-            h := Representative( c );
+        for C in ConjugacyClasses( H ) do
+            h := Representative( C );
             x := ImagesRepresentative( hom1, h );
             y := ImagesRepresentative( hom2, h );
             if IsConjugate( G, x, y ) then
-                R := R + Size( c ) * Size( Centralizer( G, x ) );
+                R := R + Size( C ) * Size( Centraliser( G, x ) );
             fi;
         od;
         return R / Size( H );
