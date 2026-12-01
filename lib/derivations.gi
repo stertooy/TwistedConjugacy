@@ -264,8 +264,10 @@ InstallMethod(
         local info, emb, img;
         info := GroupDerivationInfo( derv );
         emb := Embedding( info!.sdp, 2 );
-        img := ImagesRepresentative( info!.lhs, h ) ^ -1 *
-            ImagesRepresentative( info!.rhs, h );
+        img := LeftQuotient(
+            ImagesRepresentative( info!.lhs, h ),
+            ImagesRepresentative( info!.rhs, h )
+        );
         return PreImagesRepresentativeNC( emb, img );
     end
 );

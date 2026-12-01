@@ -428,8 +428,7 @@ InstallMethod(
         GxG := DirectProduct( G, G );
         l := Projection( GxG, 1 );
         r := Projection( GxG, 2 );
-        act := { g, p } -> ImagesRepresentative( l, p ) ^ -1 * g *
-            ImagesRepresentative( r, p );
+        act := TwistedConjugation( l, r );
         D := Range( ActionHomomorphism( GxG, AsSet( G ), act, "surjective" ) );
         Spec := [];
         pts := [ 1 .. Size( G ) ];

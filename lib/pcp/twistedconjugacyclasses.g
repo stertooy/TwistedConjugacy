@@ -58,7 +58,7 @@ end;
 TWC.RepsTCClassesByFinQuo := function( G, H, hom1, hom2, N, K, one )
     local L, p, q, GK, pN, hom1p, hom2p, RclGK, Rcl, hom1K, hom2K, M, pn,
           inn_pn, Coin, n, conj_n, inn_n_hom1K, RclM, inRclM, inn_n, tc, m1,
-          isNew, h, m2, inn_nm2_hom1K;
+          isNew, h, m2, m2Inv, inn_nm2_hom1K;
     L := TWC.IntersectionOfPreImages( hom1, hom2, K );
     p := NaturalHomomorphismByNormalSubgroupNC( G, K );
     q := NaturalHomomorphismByNormalSubgroupNC( H, L );
@@ -98,6 +98,7 @@ TWC.RepsTCClassesByFinQuo := function( G, H, hom1, hom2, N, K, one )
                 isNew := true;
                 for h in Coin do
                     m2 := tc( m1, h );
+                    m2Inv := m2 ^ -1;
                     inn_nm2_hom1K := inn_n_hom1K *
                         InnerAutomorphismNC( K, m2 );
                     if ForAny(
@@ -105,7 +106,7 @@ TWC.RepsTCClassesByFinQuo := function( G, H, hom1, hom2, N, K, one )
                         k -> RepresentativeTwistedConjugationOp(
                             inn_nm2_hom1K,
                             hom2K,
-                            m2 ^ -1 * k
+                            m2Inv * k
                         ) <> fail
                     ) then
                         isNew := false;
