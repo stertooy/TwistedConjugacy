@@ -14,11 +14,12 @@ InstallGlobalFunction(
     function( hom1, arg... )
         local hom2;
         if Length( arg ) = 0 then
-            return { g, h } -> ImagesRepresentative( hom1, h ) ^ -1 * g * h;
+            return { g, h } ->
+                LeftQuotient( ImagesRepresentative( hom1, h ), g ) * h;
         else
             hom2 := arg[ 1 ];
             return function( g, h )
-                return ImagesRepresentative( hom1, h ) ^ -1 * g *
+                return LeftQuotient( ImagesRepresentative( hom1, h ), g ) *
                     ImagesRepresentative( hom2, h );
             end;
         fi;
@@ -145,7 +146,7 @@ InstallMethod(
         G := Range( hom1 );
         inn := InnerAutomorphismNC( G, g2 );
         return RepresentativeTwistedConjugationOp(
-            hom1 * inn, hom2, g2 ^ -1 * g1
+            hom1 * inn, hom2, LeftQuotient( g2, g1 )
         );
     end
 );
@@ -244,7 +245,7 @@ InstallOtherMethod(
             G := Range( hom1L[ i ] );
             inn := InnerAutomorphismNC( G, g2L[ i ] );
             ighom1L[ i ] := hom1L[ i ] * inn;
-            gL[ i ] := g2L[ i ] ^ -1 * g1L[ i ];
+            gL[ i ] := LeftQuotient( g2L[ i ], g1L[ i ] );
         od;
         return RepresentativeTwistedConjugationOp( ighom1L, hom2L, gL );
     end
