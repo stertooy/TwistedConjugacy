@@ -360,29 +360,35 @@ InstallMethod(
     [ IsGroupHomomorphism, IsGroupHomomorphism, IsGroup, IsBool ],
     5,
     function( hom1, hom2, N, one )
-        local H, tc, N_List, gens, orb;
+        local H, N_List, gens, left, right, acts, tc, len;
         H := Source( hom1 );
         if not IsFinite( H ) then TryNextMethod(); fi;
         if not IsFinite( N ) then
             return fail;
         fi;
-        tc := TwistedConjugation( hom1, hom2 );
-        N_List := AsSSortedListNonstored( N );
+        N_List := Immutable( AsSSortedListNonstored( N ) );
         if CanEasilyComputePcgs( H ) then
             gens := Pcgs( H );
         else
             gens := SmallGeneratingSet( H );
         fi;
+        left := List( gens, h -> ImagesRepresentative( hom1, h ) );
+        right := List( gens, h -> ImagesRepresentative( hom2, h ) );
+        if left = right then
+            acts := left;
+            tc := OnPoints;
+        else
+            acts := ListN(
+                left, right,
+                { l, r } -> DirectProductElement( [ l, r ] )
+            );
+            tc := { g, pair } -> LeftQuotient( pair[ 1 ], g ) * pair[ 2 ];
+        fi;
         if one then
-            orb := ExternalOrbit( H, N_List, One( N ), gens, gens, tc );
-            if Size( orb ) < Length( N_List ) then
-                return fail;
-            fi;
+            len := OrbitLength( H, N_List, One( N ), gens, acts, tc );
+            if len < Length( N_List ) then return fail; fi;
             return [ One( N ) ];
         fi;
-        return List(
-            ExternalOrbits( H, N_List, gens, gens, tc ),
-            Representative
-        );
+        return List( OrbitsDomain( H, N_List, gens, acts, tc ), First );
     end
 );
