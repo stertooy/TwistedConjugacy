@@ -1,6 +1,6 @@
 This file describes changes in the GAP package TwistedConjugacy.
 
-## 3.5.0 (2026-12-31)
+## 3.5.0 (2026-12-09)
 
 ### Changed
 - Now requires GAP version >= 4.17.
