@@ -12,4 +12,4 @@ runs:
     - name: "Install polycyclic"
       uses: gap-actions/install-pkg@v1
       with:
-        packages: gap-packages/polycyclic@v2.19
+        packages: gap-packages/polycyclic@2.19
