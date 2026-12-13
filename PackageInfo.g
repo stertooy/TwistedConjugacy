@@ -2,8 +2,8 @@ SetPackageInfo( rec(
 
 PackageName := "TwistedConjugacy",
 Subtitle := "Computation with twisted conjugacy classes",
-Version := "3.5.0",
-Date := "09/12/2026",
+Version := "3.5.1",
+Date := "14/12/2026",
 License := "GPL-2.0-or-later",
 
 Persons := [
