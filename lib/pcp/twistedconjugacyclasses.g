@@ -91,7 +91,10 @@ TWC.RepsTCClassesByFinQuo := function( G, H, hom1, hom2, N, K, one )
             inn_n := InnerAutomorphismNC( G, n );
             tc := TwistedConjugation( hom1 * inn_n, hom2 );
             Coin := List(
-                CoincidenceGroup2( hom1p * inn_pn, hom2p ),
+                Filtered(
+                    CoincidenceGroup2( hom1p * inn_pn, hom2p ),
+                    qh -> not IsOne( qh )
+                ),
                 qh -> PreImagesRepresentativeNC( q, qh )
             );
             for m1 in RclM do
