@@ -217,6 +217,8 @@ gap> ForAll( K, k -> k ^ derv = k ^ dervB );
 true
 gap> IsSurjective( dervB );
 false
+gap> IsInjective( GroupDerivationByAffineAction( H, K, { k, h } -> k ) );
+false
 
 #
 gap> STOP_TEST( "derivations.tst" );

@@ -467,7 +467,16 @@ InstallMethod(
     IsInjective,
     "for group derivations",
     [ IsGroupDerivation ],
-    derv -> IsTrivial( KernelOfGroupDerivation( derv ) )
+    function( derv )
+        if (
+            HasSize( Source( derv ) ) and
+            HasSize( Range( derv ) ) and
+            Size( Source( derv ) ) > Size( Range( derv ) )
+        ) then
+            return false;
+        fi;
+        return IsTrivial( KernelOfGroupDerivation( derv ) );
+    end
 );
 
 ###############################################################################
