@@ -486,6 +486,13 @@ InstallMethod(
     [ IsGroupDerivation ],
     function( derv )
         local info, S, emb, sub, lhs, rhs, R;
+        if (
+            HasSize( Source( derv ) ) and
+            HasSize( Range( derv ) ) and
+            Size( Source( derv ) ) < Size( Range( derv ) )
+        ) then
+            return false;
+        fi;
         info := GroupDerivationInfo( derv );
         S := info!.sdp;
         emb := Embedding( S, 2 );
