@@ -56,8 +56,15 @@ InstallGlobalFunction(
 InstallGlobalFunction(
     GroupDerivationByImages,
     function( arg... )
-        local derv, info;
+        local derv, pair, info;
         derv := CallFuncList( GroupDerivationByImagesNC, arg );
+        pair := MappingGeneratorsImages( derv );
+        if (
+            Length( pair[ 1 ] ) <> Length( pair[ 2 ] ) or
+            not ForAll( pair[ 2 ], g -> g in Range( derv ) )
+        ) then
+            return fail;
+        fi;
         info := TWC.CreateGroupDerivationInfo( derv, true );
         if info!.rhs = fail then
             return fail;

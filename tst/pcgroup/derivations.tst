@@ -11,6 +11,12 @@ gap> act := GroupHomomorphismByImagesNC( H, Group( auts ), gensH, auts );;
 
 # Group derivation 1
 gap> imgs := [ G.2 ^ 2, G.1 * G.2 ];;
+gap> GroupDerivationByImages( H, G, gensH, [ imgs[ 1 ] ], act );
+fail
+gap> GroupDerivationByImages( H, G, gensH, Concatenation( imgs, imgs ), act );
+fail
+gap> GroupDerivationByImages( H, G, gensH, gensH, act );
+fail
 gap> derv := GroupDerivationByImages( H, G, gensH, imgs, act );
 Group derivation [ f2, f1*f4 ] -> [ f2^2, f1*f2 ]
 gap> GroupDerivationInfo( derv );
@@ -106,6 +112,11 @@ gap> dervB := GroupDerivationByAffineAction( K, G, aff );
 Group derivation [  ] -> [  ]
 gap> ForAll( K, k -> k ^ derv = k ^ dervB );
 true
+gap> dervK := GroupDerivationByAffineAction( K, K, { g, k } -> g );;
+gap> H.1 in ImagesSource( dervK );
+false
+gap> H.1 in OrbitAffineAction( K, One( K ), dervK );
+false
 
 # Group derivation 2
 gap> imgs := [ G.5, G.2 ];;

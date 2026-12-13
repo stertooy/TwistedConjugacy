@@ -150,6 +150,9 @@ InstallMethod(
     [ IsMultiplicativeElementWithInverse, IsOrbitAffineActionRep ],
     function( g, orb )
         local s;
+        if not g in Source( orb!.emb ) then
+            return false;
+        fi;
         s := ImagesRepresentative( orb!.emb, g );
         return s in orb!.tcc;
     end
