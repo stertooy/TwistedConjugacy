@@ -215,6 +215,8 @@ gap> dervB := GroupDerivationByAffineAction( K, G, aff );
 Group derivation [ g2*g4*g5, g3 ] -> [ id, id ]
 gap> ForAll( K, k -> k ^ derv = k ^ dervB );
 true
+gap> IsSurjective( dervB );
+false
 
 #
 gap> STOP_TEST( "derivations.tst" );

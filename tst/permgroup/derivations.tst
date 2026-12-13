@@ -238,6 +238,8 @@ Group derivation [
 [ (), () ]
 gap> ForAll( K, k -> k ^ derv = k ^ dervB );
 true
+gap> IsSurjective( dervB );
+false
 
 #
 gap> STOP_TEST( "derivations.tst" );

@@ -35,6 +35,8 @@ gap> CoincidenceReidemeisterSpectrum( A, G );
 [ 336 ]
 gap> CoincidenceReidemeisterSpectrum( G, A );
 [ 15, 22, 24, 2520 ]
+gap> CoincidenceReidemeisterSpectrum( CyclicGroup( filt, 2 ), AlternatingGroup( filt, 12 ) );
+[ 119750400, 119752704, 119761920, 119831040, 239500800 ]
 
 #
 gap> STOP_TEST( "spectra_non_pc.tst" );
