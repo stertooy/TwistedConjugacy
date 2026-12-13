@@ -4,7 +4,7 @@
 ##
 ##  INPUT:
 ##      homs:       homomorphisms H -> G
-##      ccG:        conjugacy classes of G (as sets)
+##      ccG:        conjugacy classes of G
 ##      repsH:      representatives of the conjugacy classes of H
 ##
 ##  OUTPUT:
@@ -16,14 +16,21 @@ TWC.ImgsMatrix := function( homs, ccG, repsH )
     kH := Length( repsH );
     kG := Length( ccG );
     imgs := NullMat( nrHoms, kH );
-    ccls := NewDictionary( ccG[ 1 ][ 1 ], true );
+    ccls := NewDictionary( Representative( ccG[ 1 ] ), true );
+    ccG := List( ccG{ [ 1 .. kG - 1 ] }, function( c )
+        if Size( c ) < 1000 * nrHoms * kH then
+            return AsSSortedList( c );
+        fi;
+        return c;
+    end );
     for i in [ 1 .. nrHoms ] do
         hom := homs[ i ];
         for j in [ 1 .. kH ] do
             img := ImagesRepresentative( hom, repsH[ j ] );
             k := LookupDictionary( ccls, img );
             if k = fail then
-                k := First( [ 1 .. kG ], k -> img in ccG[ k ] );
+                k := PositionProperty( ccG, c -> img in c );
+                if k = fail then k := kG; fi;
                 AddDictionary( ccls, img, k );
             fi;
             imgs[ i ][ j ] := k;
