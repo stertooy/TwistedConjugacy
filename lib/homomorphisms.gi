@@ -118,6 +118,7 @@ InstallGlobalFunction(
 InstallGlobalFunction(
     RepresentativesAutomorphismClasses,
     function( G )
+        IsFinite( G );
         IsAbelian( G );
         return RepresentativesAutomorphismClassesOp( G );
     end

@@ -21,6 +21,7 @@ DeclareAttribute( "KernelOfGroupDerivation", IsGroupDerivation );
 #!
 #! If omitted, the arguments <A>gens</A> and <A>imgs</A> default to the
 #! <C>GeneratorsOfGroup</C> value of <A>H</A> and <A>G</A> respectively.
+#! Both lists must have the same length, even when using the defaults.
 #!
 #! This function checks whether <A>gens</A> generate <A>H</A> and whether the
 #! mapping of the generators extends to a group derivation. This test can be

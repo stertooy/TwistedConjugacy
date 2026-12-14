@@ -56,10 +56,8 @@ InstallMethod(
     \in,
     "for twisted conjugacy classes",
     [ IsMultiplicativeElementWithInverse, IsTwistedConjugacyClassGroupRep ],
-    { g, tcc } -> IsTwistedConjugate(
-        tcc!.lhs, tcc!.rhs,
-        g, Representative( tcc )
-    )
+    { g, tcc } -> g in Range( tcc!.lhs ) and
+        IsTwistedConjugate( tcc!.lhs, tcc!.rhs, g, Representative( tcc ) )
 );
 
 ###############################################################################

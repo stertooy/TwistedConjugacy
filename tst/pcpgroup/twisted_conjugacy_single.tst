@@ -174,6 +174,8 @@ true
 #
 gap> T := TrivialSubgroup( G );;
 gap> endoT := GroupHomomorphismByImages( T, T, [ One( T ) ], [ One( T ) ] );;
+gap> G.1 in TwistedConjugacyClass( endoT, One( T ) );
+false
 gap> Size( TwistedConjugacyClasses( endoT ) );
 1
 gap> RepresentativesTwistedConjugacyClasses( endoT ) = [ One( T ) ];

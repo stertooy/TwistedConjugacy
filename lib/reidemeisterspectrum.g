@@ -4,7 +4,7 @@
 ##
 ##  INPUT:
 ##      homs:       homomorphisms H -> G
-##      ccG:        conjugacy classes of G (as sets)
+##      ccG:        conjugacy classes of G
 ##      repsH:      representatives of the conjugacy classes of H
 ##      sizesG:     sizes of the conjugacy classes of G
 ##      sizesH:     sizes of the conjugacy classes of H

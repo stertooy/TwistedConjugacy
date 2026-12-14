@@ -364,9 +364,11 @@ InstallMethod(
     function( H, G )
         local homs, ccG, ccH, sizesG, sizesH, repsH, Spec, R;
         homs := RepresentativesHomomorphismClasses( H, G );
-        ccG := List( ConjugacyClasses( G ), AsSSortedList );
+        ccG := Filtered( ConjugacyClasses( G ),
+            c -> IsOne( Representative( c ) ^ Size( H ) )
+        );
         ccH := List( ConjugacyClasses( H ) );
-        sizesG := List( ccG, Length );
+        sizesG := List( ccG, Size );
         sizesH := List( ccH, Size );
         repsH := List( ccH, Representative );
         Spec := TWC.CoinSpec( homs, ccG, repsH, sizesG, sizesH );
@@ -395,9 +397,9 @@ InstallOtherMethod(
     function( G )
         local homs, ccG, sizesG, repsG;
         homs := RepresentativesEndomorphismClasses( G );
-        ccG := List( ConjugacyClasses( G ), AsSSortedList );
-        repsG := List( ccG, First );
-        sizesG := List( ccG, Length );
+        ccG := ConjugacyClasses( G );
+        repsG := List( ccG, Representative );
+        sizesG := List( ccG, Size );
         return TWC.CoinSpec( homs, ccG, repsG, sizesG, sizesG );
     end
 );

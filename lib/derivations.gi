@@ -56,8 +56,15 @@ InstallGlobalFunction(
 InstallGlobalFunction(
     GroupDerivationByImages,
     function( arg... )
-        local derv, info;
+        local derv, pair, info;
         derv := CallFuncList( GroupDerivationByImagesNC, arg );
+        pair := MappingGeneratorsImages( derv );
+        if (
+            Length( pair[ 1 ] ) <> Length( pair[ 2 ] ) or
+            not ForAll( pair[ 2 ], g -> g in Range( derv ) )
+        ) then
+            return fail;
+        fi;
         info := TWC.CreateGroupDerivationInfo( derv, true );
         if info!.rhs = fail then
             return fail;
@@ -460,7 +467,16 @@ InstallMethod(
     IsInjective,
     "for group derivations",
     [ IsGroupDerivation ],
-    derv -> IsTrivial( KernelOfGroupDerivation( derv ) )
+    function( derv )
+        if (
+            HasSize( Source( derv ) ) and
+            HasSize( Range( derv ) ) and
+            Size( Source( derv ) ) > Size( Range( derv ) )
+        ) then
+            return false;
+        fi;
+        return IsTrivial( KernelOfGroupDerivation( derv ) );
+    end
 );
 
 ###############################################################################
@@ -479,6 +495,13 @@ InstallMethod(
     [ IsGroupDerivation ],
     function( derv )
         local info, S, emb, sub, lhs, rhs, R;
+        if (
+            HasSize( Source( derv ) ) and
+            HasSize( Range( derv ) ) and
+            Size( Source( derv ) ) < Size( Range( derv ) )
+        ) then
+            return false;
+        fi;
         info := GroupDerivationInfo( derv );
         S := info!.sdp;
         emb := Embedding( S, 2 );

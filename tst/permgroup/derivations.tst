@@ -11,6 +11,12 @@ gap> act := GroupHomomorphismByImagesNC( H, Group( auts ), gensH, auts );;
 
 # Group derivation 1
 gap> imgs := [ (1,2,3,4,5,6,7,8,9)(10,13,11)(12,15,14), (1,6,2,7,3,8,4,9,5)(10,14,13,12,11,15) ];;
+gap> GroupDerivationByImages( H, G, gensH, [ imgs[ 1 ] ], act );
+fail
+gap> GroupDerivationByImages( H, G, gensH, Concatenation( imgs, imgs ), act );
+fail
+gap> GroupDerivationByImages( H, G, gensH, gensH, act );
+fail
 gap> derv := GroupDerivationByImages( H, G, gensH, imgs, act );
 Group derivation [ (2,3,4)(5,6,8,10,12,13,7,9,11), (1,2,4,3)(6,11)(7,10)(8,9)(12,13) ] -> 
                  [ (1,2,3,4,5,6,7,8,9)(10,13,11)(12,15,14), (1,6,2,7,3,8,4,9,5)(10,14,13,12,11,15) ]
@@ -116,6 +122,11 @@ gap> dervB := GroupDerivationByAffineAction( K, G, aff );
 Group derivation [  ] -> [  ]
 gap> ForAll( K, k -> k ^ derv = k ^ dervB );
 true
+gap> dervK := GroupDerivationByAffineAction( K, K, { g, k } -> g );;
+gap> H.1 in ImagesSource( dervK );
+false
+gap> H.1 in OrbitAffineAction( K, One( K ), dervK );
+false
 
 # Group derivation 2
 gap> imgs := [ (11,14)(13,15), (1,6,2,7,3,8,4,9,5)(10,11,13)(12,14,15) ];;
@@ -227,6 +238,10 @@ Group derivation [
 [ (), () ]
 gap> ForAll( K, k -> k ^ derv = k ^ dervB );
 true
+gap> IsSurjective( dervB );
+false
+gap> IsInjective( GroupDerivationByAffineAction( H, K, { k, h } -> k ) );
+false
 
 #
 gap> STOP_TEST( "derivations.tst" );

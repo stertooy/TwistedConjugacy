@@ -6,10 +6,7 @@ This is the manual for the &GAP; 4 package &PACKAGENAME; version
 
 @Section installation
 @SectionTitle Installation
-If you are using &GAP; version 4.15.0 or newer, then &PACKAGENAME; should
-be installed by default.
-
-If this is not the case, but the &PackageManager; package is installed and
+If the &PackageManager; package is installed and
 loaded, you can install &PACKAGENAME; from within a &GAP; session using
 <Ref Func="InstallPackage" BookName="PackageManager" Style="Number"/>.
 @BeginLog
@@ -90,5 +87,5 @@ will come at the cost of reduced performance.
 For additional safety, you can enable &GAP;'s built-in assertion features by
 calling <C>SetAssertionLevel( <A>lev</A> )</C> (we recommend setting
 <A>lev</A> to <C>2</C>) and, when working with PcpGroups, setting the
-variables <C>CHECK_CENT&#64;Polycyclic</C>, <C>CHECK_IGS&#64;Polycyclic</C>
-and <C>CHECK_INTSTAB&#64;Polycyclic</C> to <K>true</K>.
+variables <C>POLYCYCLIC_CHECK_CENT</C>, <C>POLYCYCLIC_CHECK_IGS</C>
+and <C>POLYCYCLIC_CHECK_INTSTAB</C> to <K>true</K>.

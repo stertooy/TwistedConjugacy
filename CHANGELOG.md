@@ -1,5 +1,17 @@
 This file describes changes in the GAP package TwistedConjugacy.
 
+## 3.5.1 (2026-12-14)
+
+### Fixed
+- Membership tests for twisted conjugacy classes, affine orbits and images of
+  group derivations now return `false` for elements outside the ambient group.
+- `GroupDerivationByImages` now returns `fail` for lists of unequal length
+  or images outside the range.
+
+### Changed
+- `RepresentativesAutomorphismClasses` now enforces a finiteness check.
+- Various small efficiency improvements.
+
 ## 3.5.0 (2026-12-09)
 
 ### Changed

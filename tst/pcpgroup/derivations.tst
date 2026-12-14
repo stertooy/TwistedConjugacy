@@ -11,6 +11,12 @@ gap> act := GroupHomomorphismByImages( H, Group( auts ), gensH, auts );;
 
 # Group derivation 1
 gap> imgs := [ G.2 ^ 2, G.1 * G.2 ];;
+gap> GroupDerivationByImages( H, G, gensH, [ imgs[ 1 ] ], act );
+fail
+gap> GroupDerivationByImages( H, G, gensH, Concatenation( imgs, imgs ), act );
+fail
+gap> GroupDerivationByImages( H, G, gensH, gensH, act );
+fail
 gap> derv := GroupDerivationByImages( H, G, gensH, imgs, act );
 Group derivation [ g2, g1*g4 ] -> [ g2^2, g1*g2 ]
 gap> GroupDerivationInfo( derv );
@@ -106,6 +112,11 @@ gap> dervB := GroupDerivationByAffineAction( K, G, aff );
 Group derivation [  ] -> [  ]
 gap> ForAll( K, k -> k ^ derv = k ^ dervB );
 true
+gap> dervK := GroupDerivationByAffineAction( K, K, { g, k } -> g );;
+gap> H.1 in ImagesSource( dervK );
+false
+gap> H.1 in OrbitAffineAction( K, One( K ), dervK );
+false
 
 # Group derivation 2
 gap> imgs := [ G.5, G.2 ];;
@@ -204,6 +215,10 @@ gap> dervB := GroupDerivationByAffineAction( K, G, aff );
 Group derivation [ g2*g4*g5, g3 ] -> [ id, id ]
 gap> ForAll( K, k -> k ^ derv = k ^ dervB );
 true
+gap> IsSurjective( dervB );
+false
+gap> IsInjective( GroupDerivationByAffineAction( H, K, { k, h } -> k ) );
+false
 
 #
 gap> STOP_TEST( "derivations.tst" );
